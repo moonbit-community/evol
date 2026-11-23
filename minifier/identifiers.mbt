@@ -179,7 +179,7 @@ fn decode_escape_digits(digits : StringView, radix : Int32) -> Int32? {
     _ => digits
   }
   guard significant.length() > 0 else { return Some(0) }
-  Some(@string.parse_int(significant, base=radix)) catch {
+  Some(@string.parse_int(significant, radix=radix)) catch {
     _ => None
   }
 }

@@ -11,8 +11,8 @@ async fn main {
   let rename_top_level = !matches.flags.get("top").unwrap_or(false)
   let source = read_source(input)
   let output = @minifier.minify_with(source, rename_top_level)
-  guard path != "-" else { return @stdio.stdout.write(output) }
-  @fs.write_file(path, output)
+  guard path != "-" else { return @stdio.stdout.write(@utf8.encode(output)) }
+  @fs.write_text(path, output)
 }
 
 ///|
@@ -63,6 +63,9 @@ fn minified_path(input : String) -> String {
 
 ///|
 async fn read_source(input : String?) -> String {
-  guard input is Some(path) else { return @stdio.stdin.read_all().text() }
-  @fs.read_file(path).text()
+  let source = match input {
+    Some(path) => @fs.read_binary(path)
+    None => @stdio.stdin.read_all()
+  }
+  @utf8.decode(source)
 }

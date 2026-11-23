@@ -1,11 +1,18 @@
 import {
   "moonbit-community/evol-minifier" @minifier,
-  "moonbitlang/async",
-  "moonbitlang/async/stdio",
-  "moonbitlang/async/fs",
   "moonbitlang/core/argparse",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/stdio",
+  "moonbitlang/core/encoding/utf8",
 }
 
 supported_targets = "native"
+
+options(
+  "allow-experimental-packages": [
+    "moonbitlang/core/async/fs",
+    "moonbitlang/core/async/stdio",
+  ],
+)
 
 pkgtype(kind: "executable")
