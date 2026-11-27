@@ -1,13 +1,13 @@
 name = "moonbit-community/evol"
 
-version = "0.3.3"
+version = "0.3.4"
 
 readme = "README.md"
 
 repository = "https://github.com/moonbit-community/evol"
 
 import {
-  "moonbit-community/evol-minifier@0.3.3",
+  "moonbit-community/evol-minifier@0.3.4",
 }
 
 license = "Apache-2.0"
