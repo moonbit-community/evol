@@ -48,7 +48,7 @@ fn Program::reserve_symbol_names(
   let reserved = keywords.copy()
   for reference in self.references {
     guard reference.symbol < 0 else { continue }
-    reserved.add(self.names[reference.name])
+    reserved.insert(self.names[reference.name])
   }
   for index in 0..<self.symbols.length() {
     let symbol = self.symbols[index]
@@ -68,7 +68,7 @@ fn Program::reserve_symbol_names(
       self.symbols[root_index] = { ..root, flags, }
     }
     if (flags & SYMBOL_PRESERVED) != 0 {
-      reserved.add(self.symbol_name(index))
+      reserved.insert(self.symbol_name(index))
     }
   }
   reserved
@@ -192,7 +192,7 @@ fn Program::reserve_capture(
       captured[current] = Some(created)
       created
     }
-    guard capture_set.add_and_check(symbol) else { break }
+    guard capture_set.insert_and_check(symbol) else { break }
     continue program.scopes[current].parent
   }
 }

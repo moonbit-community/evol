@@ -18,12 +18,12 @@ fn PropertyAnalysis::new(
   let allowed = @hashset.HashSet([])
   for name in requested {
     guard name =~ ASCII_PROPERTY_NAME else { continue }
-    allowed.add(name)
+    allowed.insert(name)
   }
   let pinned = keywords.copy()
-  pinned.add("__proto__")
-  pinned.add("constructor")
-  pinned.add("prototype")
+  pinned.insert("__proto__")
+  pinned.insert("constructor")
+  pinned.insert("prototype")
   {
     program,
     allowed,
@@ -43,7 +43,7 @@ fn Program::class_method_ids(self : Program) -> @hashset.HashSet[Int32] {
     for index in 0..<class.members_count {
       let id = self.edges[class.members_offset + index]
       guard self.nodes[id].kind == Method else { continue }
-      methods.add(id)
+      methods.insert(id)
     }
   }
   methods
@@ -91,7 +91,7 @@ fn PropertyAnalysis::collect_key(
 ) -> Unit raise ParseError {
   guard self.key_name(id, computed) is Some(name) else { return }
   self.keys[id] = name
-  self.literals.add(self.program.property_leaf(id))
+  self.literals.insert(self.program.property_leaf(id))
 }
 
 ///|
@@ -138,7 +138,7 @@ fn PropertyAnalysis::preserve_strings(self : PropertyAnalysis) -> Unit {
       continue
     }
     guard self.quoted_name(node.a, node.b) is Some(name) else { continue }
-    self.pinned.add(name)
+    self.pinned.insert(name)
   }
 }
 
@@ -157,7 +157,7 @@ fn PropertyAnalysis::preserve_attributes(self : PropertyAnalysis) -> Unit {
     for index in 0..<object.b {
       let property = program.nodes[program.edges[object.a + index]]
       guard self.keys.get(property.a) is Some(name) else { continue }
-      self.pinned.add(name)
+      self.pinned.insert(name)
     }
   }
 }
@@ -169,7 +169,7 @@ fn PropertyAnalysis::select(
   selected : Map[Int32, String],
 ) -> Unit {
   for id, name in uses {
-    self.program.property_reserved.add(name)
+    self.program.property_reserved.insert(name)
     guard self.allowed.contains(name) && !self.pinned.contains(name) else {
       continue
     }
@@ -188,7 +188,7 @@ fn Program::prepare_properties(
   analysis.preserve_strings()
   analysis.preserve_attributes()
   for name in analysis.pinned {
-    program.property_reserved.add(name)
+    program.property_reserved.insert(name)
   }
   analysis.select(analysis.keys, program.property_names)
   analysis.select(analysis.members, program.member_names)
@@ -216,7 +216,7 @@ fn Program::mangle_properties(program : Program) -> Unit {
   for property in frequencies {
     let candidate = generator.next_name()
     renamed[property.name] = candidate
-    program.property_reserved.add(candidate)
+    program.property_reserved.insert(candidate)
   }
   for uses in groups {
     for id, name in uses {

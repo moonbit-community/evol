@@ -160,7 +160,7 @@ fn InternalCalls::observe_arguments(
     guard current >= 0 else { break }
     let environment = self.program.scopes[current]
     if environment.kind == SCOPE_PARAMETERS {
-      self.argument_observers.add(current)
+      self.argument_observers.insert(current)
       break
     }
     continue environment.parent

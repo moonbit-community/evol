@@ -17,7 +17,7 @@ fn ValueBindings::inline_function_values(self : ValueBindings) -> Unit {
       entry.link < 0 &&
       entry.use_count == 2 &&
       !program.preserved_names.contains(entry.name) {
-      scopes.add(entry.scope)
+      scopes.insert(entry.scope)
     }
   }
   guard scopes.length() > 0 else { return }
