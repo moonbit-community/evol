@@ -7,7 +7,7 @@ readme = "README.md"
 repository = "https://github.com/moonbit-community/evol"
 
 import {
-  "moonbit-community/evol-minifier@0.3.4",
+  "moonbit-community/evol-minifier@0.3.5",
 }
 
 license = "Apache-2.0"
